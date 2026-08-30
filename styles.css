@@ -607,22 +607,23 @@ footer {
 }
 /* --- ESTILOS RESPONSIVOS PARA CELULARES --- */
 @media screen and (max-width: 768px) {
-    /* Evita el desorfe horizontal en la pantalla del celular */
-    body, html {
+    /* Permitimos el desplazamiento vertical manteniendo oculto solo el desborde lateral */
+    html, body {
         overflow-x: hidden;
+        overflow-y: auto !important;
         width: 100%;
         margin: 0;
         padding: 0;
     }
 
-    /* Ajusta la barra de navegación superior para que no se amontone */
+    /* Ajusta la barra de navegación superior para pantallas pequeñas */
     header, nav, .navbar {
         flex-direction: column;
         align-items: center;
         padding: 10px;
     }
 
-    /* Hace que los elementos del menú se apilen o reduzcan su margen */
+    /* Estilo para los enlaces del menú en móvil */
     .nav-links, .menu {
         display: flex;
         flex-wrap: wrap;
@@ -631,13 +632,13 @@ footer {
         padding: 0;
     }
 
-    /* Asegura que las tarjetas de productos ocupen un buen ancho en la pantalla del móvil */
+    /* Asegura que las tarjetas de productos se adapten al ancho del celular */
     .product-card, .card {
         width: 90% !important;
         margin: 10px auto !important;
     }
 
-    /* Ajusta contenedores principales para que no tengan desbordes laterales */
+    /* Asegura que los contenedores no rompan el diseño lateral */
     .container, main {
         width: 100% !important;
         padding: 0 15px !important;

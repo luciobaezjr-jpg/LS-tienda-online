@@ -605,3 +605,42 @@ footer {
 .contacto-form, form {
     width: 100%;
 }
+/* --- ESTILOS RESPONSIVOS PARA CELULARES --- */
+@media screen and (max-width: 768px) {
+    /* Evita el desorfe horizontal en la pantalla del celular */
+    body, html {
+        overflow-x: hidden;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Ajusta la barra de navegación superior para que no se amontone */
+    header, nav, .navbar {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+    }
+
+    /* Hace que los elementos del menú se apilen o reduzcan su margen */
+    .nav-links, .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 0;
+    }
+
+    /* Asegura que las tarjetas de productos ocupen un buen ancho en la pantalla del móvil */
+    .product-card, .card {
+        width: 90% !important;
+        margin: 10px auto !important;
+    }
+
+    /* Ajusta contenedores principales para que no tengan desbordes laterales */
+    .container, main {
+        width: 100% !important;
+        padding: 0 15px !important;
+        box-sizing: border-box;
+    }
+}

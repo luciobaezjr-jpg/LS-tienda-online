@@ -23,14 +23,14 @@
             </div>
 
             <nav>
-                <ul style="display: flex; align-items: center; gap: 1rem;">
+                <ul class="nav-links">
                     <li><a href="#inicio">Inicio</a></li>
                     <li><a href="#nosotros">Nosotros</a></li>
                     <li><a href="#productos">Productos</a></li>
                     <li><a href="#contacto">Contacto</a></li>
                     <!-- Botón del Carrito en el Menú -->
                     <li>
-                        <button class="cart-btn" onclick="toggleCarrito()" style="background: var(--primary-blue, #1e293b); color: white; border: none; padding: 0.5rem 0.8rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 500;">
+                        <button class="cart-btn" onclick="toggleCarrito()">
                             <i class="fas fa-shopping-cart"></i> Carrito (<span id="cart-count">0</span>)
                         </button>
                     </li>
@@ -47,7 +47,7 @@
         <a href="#productos" class="btn-cta">Ver Catálogo de Productos</a>
     </section>
 
-    <!-- NUEVA SECCIÓN: CATEGORÍAS CIRCULARES -->
+    <!-- SECCIÓN: CATEGORÍAS CIRCULARES -->
     <section class="categories-section">
         <h2 class="categories-title">Algunas Categorías</h2>
         <div class="categories-container">
@@ -95,7 +95,7 @@
         </div>
     </section>
 
-    <!-- 4. CATÁLOGO DE PRODUCTOS (Cargados dinámicamente mediante JavaScript) -->
+    <!-- 4. CATÁLOGO DE PRODUCTOS -->
     <section id="productos" class="section">
         <h2 class="section-title">Nuestros Productos</h2>
         <div id="catalog-grid" class="catalog-grid">
@@ -103,29 +103,28 @@
         </div>
     </section>
 
-    <!-- Modal Actualizado con Selector de Cantidad -->
+    <!-- Modal con Selector de Cantidad -->
     <div id="product-modal" class="modal" style="display: none;">
         <div class="modal-content">
             <button class="close-modal" onclick="cerrarModal()">×</button>
-            <div style="display: flex; flex-wrap: wrap; gap: 2rem; width: 100%; align-items: center;">
-                <div style="flex: 1; min-width: 250px; text-align: center;">
-                    <img id="modal-img" src="" alt="Imagen del producto" style="max-width: 100%; max-height: 350px; object-fit: contain;">
+            <div class="modal-body-container">
+                <div class="modal-img-container">
+                    <img id="modal-img" src="" alt="Imagen del producto">
                 </div>
-                <div style="flex: 1; min-width: 250px; display: flex; flex-direction: column; gap: 1rem;">
-                    <h2 id="modal-title" style="color: var(--text-blue); font-size: 1.3rem; font-weight: 700;"></h2>
-                    <p id="modal-price" style="font-size: 1.5rem; font-weight: 700; color: var(--price-red);"></p>
+                <div class="modal-info-container">
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-price"></p>
                     
-                    <!-- Selector de Cantidad Integrado -->
-                    <div style="display: flex; align-items: center; gap: 10px; margin: 0.5rem 0;">
-                        <label for="modal-cantidad" style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted);">Cantidad:</label>
-                        <div style="display: flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #f8fafc;">
-                            <button type="button" onclick="cambiarCantidadModal(-1)" style="background: #e2e8f0; border: none; padding: 0.4rem 0.8rem; cursor: pointer; font-weight: bold; color: #334155;">-</button>
-                            <input type="number" id="modal-cantidad" value="1" min="1" style="width: 45px; text-align: center; border: none; background: transparent; font-weight: 600; font-size: 1rem; outline: none;" readonly>
-                            <button type="button" onclick="cambiarCantidadModal(1)" style="background: #e2e8f0; border: none; padding: 0.4rem 0.8rem; cursor: pointer; font-weight: bold; color: #334155;">+</button>
+                    <div class="modal-cantidad-wrapper">
+                        <label for="modal-cantidad">Cantidad:</label>
+                        <div class="cantidad-control-box">
+                            <button type="button" onclick="cambiarCantidadModal(-1)">-</button>
+                            <input type="number" id="modal-cantidad" value="1" min="1" readonly>
+                            <button type="button" onclick="cambiarCantidadModal(1)">+</button>
                         </div>
                     </div>
 
-                    <button id="btn-add-cart" class="btn-cta" style="border: none; cursor: pointer; text-align: center; background-color: var(--primary-blue, #1e293b); color: white;">
+                    <button id="btn-add-cart" class="btn-cta" style="border: none; cursor: pointer; text-align: center;">
                         Añadir al Carrito 🛒
                     </button>
                 </div>
@@ -143,9 +142,9 @@
             <!-- Los productos seleccionados se cargan dinámicamente aquí -->
         </div>
         <div class="cart-footer">
-            <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 1rem; font-size: 1.1rem;">
+            <div class="cart-total-row">
                 <span>Total:</span>
-                <span id="cart-total" style="color: var(--price-red);">Gs. 0</span>
+                <span id="cart-total">Gs. 0</span>
             </div>
             <button onclick="enviarCarritoWhatsApp()" class="btn-cta" style="width: 100%; text-align: center; border: none; cursor: pointer;">
                 Enviar pedido por WhatsApp 📱
@@ -153,12 +152,10 @@
         </div>
     </div>
 
-    <!-- 5. CONTACTO Y UBICACIÓN EN GOOGLE MAPS -->
+    <!-- 5. SECCIÓN DE CONTACTO (SIN MAPA) -->
     <section id="contacto" class="section bg-alt">
         <h2 class="section-title">Contáctanos</h2>
-        <div class="contact-grid">
-            
-            <!-- Formulario de Contacto -->
+        <div class="contact-center-wrapper">
             <form class="contact-form" onsubmit="enviarConsultaWhatsApp(event)">
                 <div class="form-group">
                     <label for="nombre">Nombre Completo</label>
@@ -170,9 +167,6 @@
                 </div>
                 <button type="submit" class="btn-cta" style="width: 100%; border: none; cursor: pointer;">Enviar Consulta</button>
             </form>
-
-
-
         </div>
     </section>
 

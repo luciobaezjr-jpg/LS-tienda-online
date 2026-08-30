@@ -664,7 +664,7 @@ footer {
     color: var(--price-red);
 }
 
-/* --- ESTILOS RESPONSIVOS PARA CELULARES --- */
+/* --- ESTILOS RESPONSIVOS PARA CELULARES (OPTIMIZADO PARA SAFARI) --- */
 @media screen and (max-width: 768px) {
     html, body {
         overflow-x: hidden;
@@ -674,21 +674,31 @@ footer {
         padding: 0;
     }
 
-    /* Barra de navegación superior adaptada a móvil */
+    /* Contenedor principal del menú ajustado explícitamente para Safari */
     .nav-container {
+        display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
-        height: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
         padding: 12px !important;
         gap: 12px;
+        box-sizing: border-box;
     }
 
+    /* Forzar ancho y distribución limpia para los enlaces en Safari móvil */
     .nav-links {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-        padding: 0;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        width: 100% !important;
+        gap: 8px 12px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        list-style: none;
+    }
+
+    .nav-links li {
         margin: 0;
     }
 
